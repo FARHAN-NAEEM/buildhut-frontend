@@ -37,8 +37,70 @@ type BranchStock = {
   note: string;
 };
 
+type ComponentMap = {
+  builderType: "PC" | "CC_CAMERA";
+  componentType: string;
+};
+
+type SpecMeta = {
+  key: string;
+  value: string;
+};
+
 const emptyOverview: KeyValue = { title: "", value: "" };
 const emptySpec: Specification = { groupName: "General", specKey: "", specValue: "" };
+const emptyMeta: SpecMeta = { key: "", value: "" };
+
+const pcComponentOptions = [
+  ["cpu", "CPU"],
+  ["motherboard", "Motherboard"],
+  ["ram", "RAM"],
+  ["ssd", "SSD"],
+  ["hdd", "HDD"],
+  ["casing", "Casing"],
+  ["keyboard", "Keyboard"],
+  ["mouse", "Mouse"],
+  ["monitor", "Monitor"],
+  ["cpu-cooler", "CPU Cooler"],
+  ["graphics-card", "Graphics Card"],
+  ["power-supply", "Power Supply"],
+  ["casing-fan", "Casing Fan"],
+  ["ups", "UPS"],
+  ["optical-device", "Optical Device"],
+  ["accessories", "Accessories"],
+  ["other-component", "Other Component"],
+];
+
+const ccComponentOptions = [
+  ["camera", "Camera"],
+  ["recorder", "DVR/NVR Recorder"],
+  ["storage", "Storage"],
+  ["power-source", "Power Source"],
+  ["connector", "Connector"],
+  ["cable", "Cable"],
+  ["display", "Display"],
+  ["keyboard", "Keyboard"],
+  ["router", "Router"],
+  ["other-component", "Other Component"],
+];
+
+const compatibilityMetaKeys = [
+  "cpu_socket",
+  "motherboard_socket",
+  "ram_type",
+  "motherboard_ram_type",
+  "psu_watt",
+  "gpu_power_requirement",
+  "power_watt",
+  "form_factor",
+  "storage_interface",
+  "camera_type",
+  "recorder_type",
+  "channel_support",
+  "storage_support",
+  "cable_type",
+  "power_type",
+];
 
 const slugify = (value: string) =>
   value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
@@ -75,6 +137,11 @@ export default function AddProductPage() {
     { title: "Color", value: "" },
   ]);
   const [specifications, setSpecifications] = useState<Specification[]>([emptySpec]);
+  const [builderEnabled, setBuilderEnabled] = useState(false);
+  const [componentMaps, setComponentMaps] = useState<ComponentMap[]>([]);
+  const [specMeta, setSpecMeta] = useState<SpecMeta[]>([
+    { key: "power_watt", value: "" },
+  ]);
   const [branchStocks, setBranchStocks] = useState<Record<string, BranchStock>>({});
   const [formData, setFormData] = useState({
     name: "",
@@ -244,6 +311,8 @@ export default function AddProductPage() {
         specifications: specifications
           .filter((item) => item.specKey.trim() && item.specValue.trim())
           .map((item, index) => ({ ...item, sortOrder: index })),
+        componentMaps: builderEnabled ? componentMaps.filter((item) => item.componentType) : [],
+        specMeta: builderEnabled ? specMeta.filter((item) => item.key.trim() && item.value.trim()) : [],
         branchStocks: Object.values(branchStocks).filter(
           (stock) => stock.availabilityStatus !== "OUT_OF_STOCK" || stock.quantity > 0 || stock.note
         ),
@@ -296,6 +365,58 @@ export default function AddProductPage() {
                   <option>Best Seller</option>
                 </select>
               </Field>
+            </div>
+          </section>
+
+          <section className="rounded-lg border border-slate-200 bg-white p-5">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <h2 className="text-lg font-black">Builder Tagging</h2>
+              <button type="button" disabled={!builderEnabled} onClick={() => setComponentMaps((current) => [...current, { builderType: "PC", componentType: "" }])} className="btn-secondary disabled:opacity-50">Add Tag</button>
+            </div>
+            <label className="mb-4 flex items-center justify-between rounded border border-slate-200 px-3 py-2 text-sm font-bold">
+              <span>Builder Enabled</span>
+              <input type="checkbox" checked={builderEnabled} onChange={(event) => {
+                setBuilderEnabled(event.target.checked);
+                if (event.target.checked && componentMaps.length === 0) setComponentMaps([{ builderType: "PC", componentType: "" }]);
+              }} className="h-5 w-5 accent-blue-600" />
+            </label>
+            <div className="space-y-3">
+              {!builderEnabled && <p className="text-sm text-slate-500">Enable builder tagging to show this product in PC Builder or CC Camera Builder.</p>}
+              {builderEnabled && componentMaps.length === 0 && <p className="text-sm text-slate-500">Tag this product for PC Builder or CC Camera Builder.</p>}
+              {componentMaps.map((item, index) => (
+                <div key={index} className="grid gap-2 md:grid-cols-[180px_1fr_auto]">
+                  <select value={item.builderType} onChange={(event) => setComponentMaps((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, builderType: event.target.value as ComponentMap["builderType"], componentType: "" } : row))} className="input">
+                    <option value="PC">PC Builder</option>
+                    <option value="CC_CAMERA">CC Camera Builder</option>
+                  </select>
+                  <select value={item.componentType} onChange={(event) => setComponentMaps((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, componentType: event.target.value } : row))} className="input">
+                    <option value="">Select component type</option>
+                    {(item.builderType === "PC" ? pcComponentOptions : ccComponentOptions).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
+                  <button type="button" onClick={() => setComponentMaps((current) => current.filter((_, rowIndex) => rowIndex !== index))} className="btn-danger">Remove</button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-lg border border-slate-200 bg-white p-5">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <h2 className="text-lg font-black">Compatibility Fields</h2>
+              <button type="button" disabled={!builderEnabled} onClick={() => setSpecMeta((current) => [...current, emptyMeta])} className="btn-secondary disabled:opacity-50">Add Field</button>
+            </div>
+            <div className="space-y-3">
+              {specMeta.map((item, index) => (
+                <div key={index} className="grid gap-2 md:grid-cols-[1fr_1fr_auto]">
+                  <select value={item.key} onChange={(event) => setSpecMeta((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, key: event.target.value } : row))} className="input">
+                    <option value="">Select key</option>
+                    {compatibilityMetaKeys.map((key) => <option key={key} value={key}>{key}</option>)}
+                  </select>
+                  <input value={item.value} onChange={(event) => setSpecMeta((current) => current.map((row, rowIndex) => rowIndex === index ? { ...row, value: event.target.value } : row))} className="input" placeholder="AM5, DDR5, ATX, 650" />
+                  <button type="button" onClick={() => setSpecMeta((current) => current.filter((_, rowIndex) => rowIndex !== index))} className="btn-danger">Remove</button>
+                </div>
+              ))}
             </div>
           </section>
 

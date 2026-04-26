@@ -10,12 +10,34 @@ type Branch = { id: string; name: string };
 type ImageRow = { imageUrl: string; isPrimary?: boolean };
 type OverviewRow = { title: string; value: string };
 type SpecRow = { groupName: string; specKey: string; specValue: string };
+type ComponentMap = { builderType: "PC" | "CC_CAMERA"; componentType: string };
+type SpecMeta = { key: string; value: string };
 type StockRow = {
   branchId: string;
   availabilityStatus: "AVAILABLE" | "OUT_OF_STOCK" | "READY_STOCK" | "PRE_ORDER" | "UPCOMING";
   quantity: number;
   note: string;
 };
+
+const pcComponentOptions = [
+  ["cpu", "CPU"], ["motherboard", "Motherboard"], ["ram", "RAM"], ["ssd", "SSD"],
+  ["hdd", "HDD"], ["casing", "Casing"], ["keyboard", "Keyboard"], ["mouse", "Mouse"],
+  ["monitor", "Monitor"], ["cpu-cooler", "CPU Cooler"], ["graphics-card", "Graphics Card"],
+  ["power-supply", "Power Supply"], ["casing-fan", "Casing Fan"], ["ups", "UPS"],
+  ["optical-device", "Optical Device"], ["accessories", "Accessories"], ["other-component", "Other Component"],
+];
+
+const ccComponentOptions = [
+  ["camera", "Camera"], ["recorder", "DVR/NVR Recorder"], ["storage", "Storage"],
+  ["power-source", "Power Source"], ["connector", "Connector"], ["cable", "Cable"],
+  ["display", "Display"], ["keyboard", "Keyboard"], ["router", "Router"], ["other-component", "Other Component"],
+];
+
+const compatibilityMetaKeys = [
+  "cpu_socket", "motherboard_socket", "ram_type", "motherboard_ram_type", "psu_watt",
+  "gpu_power_requirement", "power_watt", "form_factor", "storage_interface", "camera_type",
+  "recorder_type", "channel_support", "storage_support", "cable_type", "power_type",
+];
 
 const flattenCategories = (categories: Category[], depth = 0): (Category & { depth: number })[] =>
   categories.flatMap((category) => [
@@ -32,6 +54,9 @@ export default function EditProductPage() {
   const [images, setImages] = useState<ImageRow[]>([]);
   const [overviews, setOverviews] = useState<OverviewRow[]>([]);
   const [specifications, setSpecifications] = useState<SpecRow[]>([]);
+  const [builderEnabled, setBuilderEnabled] = useState(false);
+  const [componentMaps, setComponentMaps] = useState<ComponentMap[]>([]);
+  const [specMeta, setSpecMeta] = useState<SpecMeta[]>([]);
   const [branchStocks, setBranchStocks] = useState<Record<string, StockRow>>({});
   const [form, setForm] = useState({
     name: "",
@@ -95,6 +120,9 @@ export default function EditProductPage() {
         setImages((product.images ?? []).map((image: any) => ({ imageUrl: image.imageUrl, isPrimary: image.isPrimary })));
         setOverviews((product.overviews ?? []).map((item: any) => ({ title: item.title, value: item.value })));
         setSpecifications((product.specifications ?? []).map((item: any) => ({ groupName: item.groupName ?? "General", specKey: item.specKey, specValue: item.specValue })));
+        setComponentMaps((product.componentMaps ?? []).map((item: any) => ({ builderType: item.builderType, componentType: item.componentType })));
+        setSpecMeta((product.specMeta ?? []).map((item: any) => ({ key: item.key, value: item.value })));
+        setBuilderEnabled(Boolean(product.componentMaps?.length));
 
         const existingStocks = new Map((product.branchStocks ?? []).map((stock: any) => [stock.branchId, stock]));
         setBranchStocks(Object.fromEntries(branchResponse.data.map((branch: Branch) => {
@@ -127,6 +155,8 @@ export default function EditProductPage() {
         images: imagePayload.map((imageUrl, index) => ({ imageUrl, sortOrder: index, isPrimary: index === 0 })),
         overviews: overviews.filter((item) => item.title && item.value).map((item, index) => ({ ...item, sortOrder: index })),
         specifications: specifications.filter((item) => item.specKey && item.specValue).map((item, index) => ({ ...item, sortOrder: index })),
+        componentMaps: builderEnabled ? componentMaps.filter((item) => item.componentType) : [],
+        specMeta: builderEnabled ? specMeta.filter((item) => item.key && item.value) : [],
         branchStocks: Object.values(branchStocks),
       });
       alert("Product updated successfully.");
@@ -218,6 +248,44 @@ export default function EditProductPage() {
                 <input value={row.specKey} onChange={(event) => setSpecifications(specifications.map((item, rowIndex) => rowIndex === index ? { ...item, specKey: event.target.value } : item))} className="input" />
                 <input value={row.specValue} onChange={(event) => setSpecifications(specifications.map((item, rowIndex) => rowIndex === index ? { ...item, specValue: event.target.value } : item))} className="input" />
                 <button type="button" onClick={() => setSpecifications(specifications.filter((_, rowIndex) => rowIndex !== index))} className="btn-danger">Remove</button>
+              </div>
+            ))}
+          </RowsSection>
+
+          <RowsSection title="Builder Tagging" button="Add Tag" onAdd={() => builderEnabled && setComponentMaps([...componentMaps, { builderType: "PC", componentType: "" }])}>
+            <label className="mb-4 flex items-center justify-between rounded border border-slate-200 px-3 py-2 text-sm font-bold">
+              <span>Builder Enabled</span>
+              <input type="checkbox" checked={builderEnabled} onChange={(event) => {
+                setBuilderEnabled(event.target.checked);
+                if (event.target.checked && componentMaps.length === 0) setComponentMaps([{ builderType: "PC", componentType: "" }]);
+              }} className="h-5 w-5 accent-blue-600" />
+            </label>
+            {!builderEnabled && <p className="text-sm text-slate-500">Enable builder tagging to show this product in PC Builder or CC Camera Builder.</p>}
+            {builderEnabled && componentMaps.length === 0 && <p className="text-sm text-slate-500">Tag this product for PC Builder or CC Camera Builder.</p>}
+            {componentMaps.map((row, index) => (
+              <div key={index} className="grid gap-2 md:grid-cols-[180px_1fr_auto]">
+                <select value={row.builderType} onChange={(event) => setComponentMaps(componentMaps.map((item, rowIndex) => rowIndex === index ? { ...item, builderType: event.target.value as ComponentMap["builderType"], componentType: "" } : item))} className="input">
+                  <option value="PC">PC Builder</option>
+                  <option value="CC_CAMERA">CC Camera Builder</option>
+                </select>
+                <select value={row.componentType} onChange={(event) => setComponentMaps(componentMaps.map((item, rowIndex) => rowIndex === index ? { ...item, componentType: event.target.value } : item))} className="input">
+                  <option value="">Select component type</option>
+                  {(row.builderType === "PC" ? pcComponentOptions : ccComponentOptions).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+                <button type="button" onClick={() => setComponentMaps(componentMaps.filter((_, rowIndex) => rowIndex !== index))} className="btn-danger">Remove</button>
+              </div>
+            ))}
+          </RowsSection>
+
+          <RowsSection title="Compatibility Fields" button="Add Field" onAdd={() => setSpecMeta([...specMeta, { key: "", value: "" }])}>
+            {specMeta.map((row, index) => (
+              <div key={index} className="grid gap-2 md:grid-cols-[1fr_1fr_auto]">
+                <select value={row.key} onChange={(event) => setSpecMeta(specMeta.map((item, rowIndex) => rowIndex === index ? { ...item, key: event.target.value } : item))} className="input">
+                  <option value="">Select key</option>
+                  {compatibilityMetaKeys.map((key) => <option key={key} value={key}>{key}</option>)}
+                </select>
+                <input value={row.value} onChange={(event) => setSpecMeta(specMeta.map((item, rowIndex) => rowIndex === index ? { ...item, value: event.target.value } : item))} className="input" />
+                <button type="button" onClick={() => setSpecMeta(specMeta.filter((_, rowIndex) => rowIndex !== index))} className="btn-danger">Remove</button>
               </div>
             ))}
           </RowsSection>

@@ -21,6 +21,11 @@ const dashboardLinks = [
     title: "Branch & Zone",
     description: "Manage availability zones used in product stock publishing.",
   },
+  {
+    href: "/admin/products/add",
+    title: "Builder Product Setup",
+    description: "Tag products as PC or CC builder components and add compatibility fields.",
+  },
 ];
 
 export default function AdminDashboardPage() {

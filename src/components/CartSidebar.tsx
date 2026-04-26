@@ -23,7 +23,9 @@ export default function CartSidebar() {
 
   const getImageUrl = (url: string | null) => {
     if (!url) return "https://via.placeholder.com/300?text=No+Image";
-    return url.startsWith("http") ? url : `${process.env.NEXT_PUBLIC_API_URL}${url}`;
+    if (url.startsWith("http")) return url;
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+    return `${baseUrl.replace(/\/$/, "")}${url.startsWith("/") ? url : `/${url}`}`;
   };
 
   const handleCheckout = async () => {

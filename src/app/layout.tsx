@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Footer from "../components/Footer";
 import { ReduxProvider } from "../redux/ReduxProvider";
 import Navbar from "../components/Navbar"; // 👈 ন্যাভবার ইমপোর্ট
 import CartSidebar from "../components/CartSidebar"; // 👈 কার্ট সাইডবার ইমপোর্ট
@@ -36,6 +37,7 @@ export default function RootLayout({
             <main className="flex-1">
               {children}
             </main>
+            <Footer />
             <CartSidebar />
           </ThemeProvider>
         </ReduxProvider>

@@ -62,9 +62,14 @@ export default function Navbar() {
           <div className="flex items-center gap-5">
             
             {/* System Builder Button (Ryans Style) */}
-            <Link href="#" className="hidden lg:flex items-center border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black px-3 py-1.5 text-xs font-bold uppercase rounded transition-colors">
-              System Builder
-            </Link>
+            <div className="hidden lg:flex items-center gap-2">
+              <Link href="/pc-builder" className="border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black px-3 py-1.5 text-xs font-bold uppercase rounded transition-colors">
+                PC Builder
+              </Link>
+              <Link href="/cc-camera-builder" className="border border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-black px-3 py-1.5 text-xs font-bold uppercase rounded transition-colors">
+                CC Builder
+              </Link>
+            </div>
 
             {/* Theme Toggle Button */}
             <button onClick={() => dispatch(toggleTheme())} className="text-gray-300 hover:text-white transition-colors">
@@ -120,6 +125,8 @@ export default function Navbar() {
           <Link href="#" className="hover:text-blue-400">Graphics Card</Link>
           <Link href="#" className="hover:text-blue-400">Accessories</Link>
           <Link href="#" className="hover:text-blue-400">Networking</Link>
+          <Link href="/pc-builder" className="hover:text-blue-400">PC Builder</Link>
+          <Link href="/cc-camera-builder" className="hover:text-blue-400">CC Camera Builder</Link>
         </div>
       </div>
     </header>
