@@ -18,6 +18,7 @@ api.interceptors.request.use((config) => {
 export const logout = () => {
   if (typeof window !== 'undefined') {
     localStorage.removeItem('token');
+    localStorage.removeItem('user');
     localStorage.removeItem('buildhut_cart'); 
     window.location.href = '/login'; // আপনার লগইন রাউট অনুযায়ী চেঞ্জ করতে পারেন
   }

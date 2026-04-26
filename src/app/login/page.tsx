@@ -26,8 +26,9 @@ export default function LoginPage() {
       // সাকসেস হলে টোকেনটা ব্রাউজারের লোকাল স্টোরেজে সেভ করে রাখা
       if (response.data.accessToken) {
         localStorage.setItem("token", response.data.accessToken);
-        alert("Login Successful! 🎉");
-        router.push("/"); // লগইন শেষে হোমপেজে পাঠিয়ে দেবে
+        localStorage.setItem("user", JSON.stringify(response.data.user));
+        const role = response.data.user?.role;
+        router.push(role === "ADMIN" || role === "MANAGER" ? "/admin" : "/");
       }
     } catch (err: any) {
       setError(err.response?.data?.message || "Login failed. Please try again.");
