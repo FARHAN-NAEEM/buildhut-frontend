@@ -49,6 +49,9 @@ type Product = {
   price: number;
   specialPrice?: number | null;
   regularPrice?: number | null;
+  offerPrice?: number | null;
+  isOffer?: boolean;
+  isNewArrival?: boolean;
   discountText?: string | null;
   emiPrice?: string | null;
   imageUrl?: string | null;
@@ -123,7 +126,9 @@ export default function ProductDetails() {
   }
 
   const gallery = product.images?.length ? product.images : [{ id: "primary", imageUrl: product.imageUrl ?? "", isPrimary: true }];
-  const displayPrice = product.specialPrice ?? product.price;
+  const displayPrice = product.isOffer ? product.offerPrice ?? product.specialPrice ?? product.price : product.specialPrice ?? product.price;
+  const originalPrice = product.isOffer ? product.regularPrice ?? product.price : product.regularPrice ?? displayPrice;
+  const discountPercent = originalPrice > displayPrice ? Math.round(((originalPrice - displayPrice) / originalPrice) * 100) : 0;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-950">
@@ -152,11 +157,16 @@ export default function ProductDetails() {
           </div>
 
           <div className="py-2">
-            {product.productBadge && (
-              <span className="mb-3 inline-block rounded bg-blue-100 px-3 py-1 text-xs font-black uppercase tracking-wide text-blue-700">
-                {product.productBadge}
-              </span>
-            )}
+            <div className="mb-3 flex flex-wrap gap-2">
+              {product.productBadge && (
+                <span className="rounded bg-blue-100 px-3 py-1 text-xs font-black uppercase tracking-wide text-blue-700">
+                  {product.productBadge}
+                </span>
+              )}
+              {product.isOffer && <span className="rounded bg-rose-100 px-3 py-1 text-xs font-black uppercase tracking-wide text-rose-700">🔥 Offer</span>}
+              {product.isNewArrival && <span className="rounded bg-blue-50 px-3 py-1 text-xs font-black uppercase tracking-wide text-blue-700">🆕 New Arrival</span>}
+              {discountPercent > 0 && <span className="rounded bg-emerald-50 px-3 py-1 text-xs font-black uppercase tracking-wide text-emerald-700">{discountPercent}% Off</span>}
+            </div>
             <h1 className="text-2xl font-black leading-tight md:text-3xl">{product.name}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
               <span className="text-amber-500">★★★★★</span>
@@ -167,8 +177,8 @@ export default function ProductDetails() {
             <div className="mt-5 border-y border-slate-200 py-4">
               <div className="flex flex-wrap items-end gap-3">
                 <span className="text-3xl font-black text-blue-600">Tk {displayPrice.toLocaleString()}</span>
-                {product.regularPrice && product.regularPrice > displayPrice && (
-                  <span className="text-lg font-bold text-slate-400 line-through">Tk {product.regularPrice.toLocaleString()}</span>
+                {originalPrice > displayPrice && (
+                  <span className="text-lg font-bold text-slate-400 line-through">Tk {originalPrice.toLocaleString()}</span>
                 )}
               </div>
               {product.discountText && <p className="mt-2 text-sm font-bold text-green-700">{product.discountText}</p>}

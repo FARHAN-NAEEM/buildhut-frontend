@@ -6,31 +6,34 @@ const whatsappNumber = "8801798703826";
 const whatsappMessage = encodeURIComponent("Hello BuildHut, I need help with a product.");
 
 const companyLinks = [
-  { label: "About us", href: "#" },
-  { label: "Branches", href: "#" },
-  { label: "Warranty", href: "#" },
-  { label: "Repair and Services", href: "#" },
-  { label: "EMI", href: "#" },
-  { label: "Glossary", href: "#" },
-  { label: "Blog", href: "#" },
+  { label: "About Us", href: "/about" },
+  { label: "Branches", href: "/branches" },
+  { label: "Warranty", href: "/warranty" },
+  { label: "Repair and Services", href: "/repair" },
+  { label: "EMI", href: "/emi" },
+  { label: "Glossary", href: "/glossary" },
+  { label: "Blog", href: "/blog" },
 ];
 
 const supportLinks = [
-  { label: "Order Procedure", href: "#" },
-  { label: "Return, Refund & Cancellation", href: "#" },
-  { label: "Payment Method", href: "#" },
-  { label: "Terms & Conditions", href: "#" },
-  { label: "Privacy policy", href: "#" },
-  { label: "Cookie Policy", href: "#" },
-  { label: "Digital Commerce Policy 2021", href: "#" },
+  { label: "Order Procedure", href: "/order-procedure" },
+  { label: "Return, Refund & Cancellation", href: "/return-policy" },
+  { label: "Payment Method", href: "/payment-method" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Cookie Policy", href: "/cookies" },
+  { label: "Digital Commerce Policy 2026", href: "/digital-policy" },
 ];
 
-function SocialIcon({ label, children }: { label: string; children: React.ReactNode }) {
+function SocialIcon({ label, href, children }: { label: string; href: string; children: React.ReactNode }) {
+  const isExternal = href.startsWith("http");
+
   return (
     <Link
-      href="#"
+      href={href}
       aria-label={label}
-      className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-slate-200 ring-1 ring-white/10 transition hover:bg-blue-600 hover:text-white"
+      {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}
+      className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-blue-600 hover:text-white"
     >
       {children}
     </Link>
@@ -44,49 +47,49 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="border-t border-slate-800 bg-black text-white">
+      <footer className="border-t border-slate-200 bg-white text-slate-950">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.15fr_1fr_1.1fr_1.25fr] lg:gap-10 lg:px-8">
           <div>
-            <Link href="/" className="inline-flex text-3xl font-black uppercase italic tracking-tight text-white">
+            <Link href="/" className="inline-flex text-3xl font-black uppercase italic tracking-tight text-slate-950">
               Build<span className="text-blue-500">Hut</span>
             </Link>
             <div className="mt-5 flex flex-wrap gap-2">
-              <SocialIcon label="Facebook">
+              <SocialIcon label="Facebook" href="https://www.facebook.com">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                   <path d="M14 8.5h2V5.2A15 15 0 0 0 13.1 5c-2.9 0-4.9 1.8-4.9 5v2.8H5v3.7h3.2V24h4v-7.5h3.1l.5-3.7h-3.6v-2.4c0-1.1.3-1.9 1.8-1.9Z" />
                 </svg>
               </SocialIcon>
-              <SocialIcon label="X">
+              <SocialIcon label="X" href="https://x.com">
                 <span className="text-xs font-black">X</span>
               </SocialIcon>
-              <SocialIcon label="YouTube">
+              <SocialIcon label="YouTube" href="https://www.youtube.com">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                   <path d="M21.6 7.2s-.2-1.5-.8-2.2c-.8-.8-1.7-.8-2.1-.9C15.8 3.9 12 3.9 12 3.9s-3.8 0-6.7.2c-.4.1-1.3.1-2.1.9-.6.7-.8 2.2-.8 2.2S2.2 9 2.2 10.8v1.7c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.2c.8.8 1.9.8 2.4.9 1.8.2 6.4.2 6.4.2s3.8 0 6.7-.2c.4-.1 1.3-.1 2.1-.9.6-.7.8-2.2.8-2.2s.2-1.8.2-3.6v-1.7c0-1.8-.2-3.6-.2-3.6ZM10.1 14.5V8.4l5.8 3.1-5.8 3Z" />
                 </svg>
               </SocialIcon>
-              <SocialIcon label="Instagram">
+              <SocialIcon label="Instagram" href="https://www.instagram.com">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <rect x="5" y="5" width="14" height="14" rx="4" />
                   <circle cx="12" cy="12" r="3" />
                   <path d="M16.8 7.2h.01" strokeLinecap="round" />
                 </svg>
               </SocialIcon>
-              <SocialIcon label="LinkedIn">
+              <SocialIcon label="LinkedIn" href="https://www.linkedin.com">
                 <span className="text-[11px] font-black">in</span>
               </SocialIcon>
             </div>
 
             <Link
-              href="#"
-              className="mt-5 inline-flex rounded-md bg-rose-600 px-3 py-2 text-sm font-black text-white transition hover:bg-rose-500"
+              href="/customer-service"
+              className="mt-5 inline-flex rounded-md bg-rose-600 px-3 py-2 text-sm font-black text-white shadow-sm transition hover:bg-rose-500"
             >
               Complaint Box
             </Link>
 
             <div className="mt-5">
               <Link
-                href="#"
-                className="inline-flex rounded border border-cyan-500 px-3 py-2 text-xs font-black text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-950"
+                href="/customer-service"
+                className="inline-flex rounded border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-black text-blue-700 transition hover:bg-blue-600 hover:text-white"
               >
                 Didn't find your product?
               </Link>
@@ -94,20 +97,20 @@ export default function Footer() {
                 <input
                   type="text"
                   placeholder="Enter Order or Phone no"
-                  className="min-w-0 flex-1 rounded border border-slate-700 bg-white px-3 py-2 text-sm text-slate-950 outline-none focus:border-blue-500"
+                  className="min-w-0 flex-1 rounded border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-950 outline-none focus:border-blue-500"
                 />
-                <button className="rounded border border-blue-500 px-3 py-2 text-sm font-black text-blue-300 transition hover:bg-blue-600 hover:text-white">
+                <button className="rounded border border-blue-500 px-3 py-2 text-sm font-black text-blue-700 transition hover:bg-blue-600 hover:text-white">
                   Track
                 </button>
               </div>
             </div>
           </div>
 
-          <nav className="border-slate-700 lg:border-l lg:pl-8" aria-label="Company footer links">
-            <ul className="space-y-2 text-sm font-medium text-slate-100">
+          <nav className="border-slate-200 lg:border-l lg:pl-8" aria-label="Company footer links">
+            <ul className="space-y-2 text-sm font-semibold text-slate-600">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="transition hover:text-blue-300">
+                  <Link href={link.href} className="transition hover:text-blue-600">
                     {link.label}
                   </Link>
                 </li>
@@ -115,11 +118,11 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav className="border-slate-700 lg:border-l lg:pl-8" aria-label="Support footer links">
-            <ul className="space-y-2 text-sm font-medium text-slate-100">
+          <nav className="border-slate-200 lg:border-l lg:pl-8" aria-label="Support footer links">
+            <ul className="space-y-2 text-sm font-semibold text-slate-600">
               {supportLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="transition hover:text-blue-300">
+                  <Link href={link.href} className="transition hover:text-blue-600">
                     {link.label}
                   </Link>
                 </li>
@@ -127,26 +130,29 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div className="border-slate-700 lg:border-l lg:pl-8">
+          <div className="border-slate-200 lg:border-l lg:pl-8">
             <h2 className="text-base font-black">Contact Us</h2>
-            <div className="mt-4 space-y-2 text-sm font-medium leading-6 text-slate-100">
-              <p>Branch Offices or Head Office</p>
-              <p>BuildHut Computers Limited</p>
-              <p>Kusholi Bhaban, 4th Floor, 238/1 Begum Rokeya Sarani, Agargaon, Dhaka-1207</p>
+            <div className="mt-4 space-y-2 text-sm font-semibold leading-6 text-slate-600">
+              <p>Head Office:</p>
+              <p>221B Baker Street</p>
+              <p>London, UK</p>
+              <p className="pt-2">USA Office:</p>
+              <p>1600 Amphitheatre Parkway</p>
+              <p>California, USA</p>
               <p className="flex items-center gap-2">
-                <span className="text-blue-300">Phone:</span>
-                <span>16 810, 09609016810</span>
+                <span className="text-blue-700">Phone:</span>
+                <span>999</span>
               </p>
               <Link
                 href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 text-emerald-400 transition hover:text-emerald-300"
+                className="flex items-center gap-2 text-emerald-600 transition hover:text-emerald-500"
               >
                 <WhatsAppGlyph className="h-4 w-4" />
                 +8801798703826 (Message only)
               </Link>
-              <Link href="#" className="flex items-center gap-2 text-blue-300 transition hover:text-blue-200">
+              <Link href="/branches" className="flex items-center gap-2 text-blue-600 transition hover:text-blue-500">
                 <span className="text-red-500">Map:</span>
                 See in Map
               </Link>
@@ -154,7 +160,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 pb-8 text-center text-xs font-semibold leading-6 text-slate-500 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl border-t border-slate-100 px-4 pb-8 pt-5 text-center text-xs font-semibold leading-6 text-slate-500 sm:px-6 lg:px-8">
           <p>Prices are subject to change without any prior notice.</p>
           <p>Product data used in this website is based solely on its manufacturer provided information. Authenticity and accuracy are their responsibility only.</p>
           <p>BuildHut Computers © 2026 All Rights Reserved. Designed by BuildHut Computers Ltd.</p>
@@ -166,7 +172,7 @@ export default function Footer() {
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="flex h-12 w-12 items-center justify-center rounded-md bg-lime-950/80 text-lime-200 shadow-lg ring-1 ring-lime-500/20 transition hover:bg-lime-900"
+          className="flex h-12 w-12 items-center justify-center rounded-md bg-white text-blue-700 shadow-lg ring-1 ring-slate-200 transition hover:bg-blue-50"
         >
           <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
             <path d="M5 15l7-7 7 7" strokeLinecap="round" strokeLinejoin="round" />

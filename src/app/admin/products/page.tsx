@@ -19,6 +19,9 @@ type Product = {
   price: number;
   specialPrice?: number | null;
   regularPrice?: number | null;
+  offerPrice?: number | null;
+  isOffer: boolean;
+  isNewArrival: boolean;
   stockStatus: string;
   totalQuantity: number;
   status: string;
@@ -38,13 +41,23 @@ export default function AdminProductsPage() {
   const [loading, setLoading] = useState(true);
   const [importing, setImporting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [bulk, setBulk] = useState({ status: "ACTIVE", categoryId: "", stockStatus: "IN_STOCK", totalQuantity: "" });
+  const [bulk, setBulk] = useState({
+    status: "ACTIVE",
+    categoryId: "",
+    stockStatus: "IN_STOCK",
+    totalQuantity: "",
+    isOffer: "true",
+    offerPrice: "",
+    isNewArrival: "true",
+  });
   const [filters, setFilters] = useState({
     search: "",
     categoryId: "",
     brandId: "",
     stockStatus: "",
     status: "",
+    isOffer: "",
+    isNewArrival: "",
     minPrice: "",
     maxPrice: "",
   });
@@ -111,6 +124,20 @@ export default function AdminProductsPage() {
         totalQuantity: bulk.totalQuantity ? Number(bulk.totalQuantity) : undefined,
       });
     }
+    fetchProducts();
+  };
+
+  const runBulkPromotion = async () => {
+    if (!selectedIds.length) return alert("Select products first.");
+    const isOffer = bulk.isOffer === "true";
+    if (isOffer && !bulk.offerPrice) return alert("Enter an offer price before enabling offers.");
+
+    await api.patch("/products/bulk/promotions", {
+      ids: selectedIds,
+      isOffer,
+      offerPrice: bulk.offerPrice ? Number(bulk.offerPrice) : undefined,
+      isNewArrival: bulk.isNewArrival === "true",
+    });
     fetchProducts();
   };
 
@@ -184,7 +211,7 @@ export default function AdminProductsPage() {
               <input ref={fileInputRef} type="file" accept=".csv,.xlsx,.xls" onChange={importProducts} className="hidden" />
             </div>
           </div>
-          <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-8">
+          <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-10">
             <input value={filters.search} onChange={(event) => setFilters({ ...filters, search: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm" placeholder="Name, SKU, category" />
             <select value={filters.categoryId} onChange={(event) => setFilters({ ...filters, categoryId: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm">
               <option value="">All Categories</option>
@@ -210,6 +237,14 @@ export default function AdminProductsPage() {
               <option value="ACTIVE">Active</option>
               <option value="INACTIVE">Inactive</option>
               <option value="DRAFT">Draft</option>
+            </select>
+            <select value={filters.isOffer} onChange={(event) => setFilters({ ...filters, isOffer: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm">
+              <option value="">All Offers</option>
+              <option value="true">Offer Enabled</option>
+            </select>
+            <select value={filters.isNewArrival} onChange={(event) => setFilters({ ...filters, isNewArrival: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm">
+              <option value="">All Arrivals</option>
+              <option value="true">New Arrival</option>
             </select>
             <input value={filters.minPrice} onChange={(event) => setFilters({ ...filters, minPrice: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm" placeholder="Min price" />
             <input value={filters.maxPrice} onChange={(event) => setFilters({ ...filters, maxPrice: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm" placeholder="Max price" />
@@ -246,9 +281,29 @@ export default function AdminProductsPage() {
           </div>
         </section>
 
+        <section className="mb-5 rounded-lg border border-slate-200 bg-white p-4">
+          <div className="mb-3">
+            <h2 className="text-sm font-black uppercase tracking-wide text-slate-500">Offer / New Arrival Controls</h2>
+            <p className="text-xs text-slate-500">Select products from the table, then enable offers or mark them as latest arrivals.</p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[160px_1fr_1fr_1fr_auto]">
+            <div className="rounded bg-slate-100 px-3 py-2 text-sm font-black">{selectedIds.length} selected</div>
+            <select value={bulk.isOffer} onChange={(event) => setBulk({ ...bulk, isOffer: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm">
+              <option value="true">Offer Enabled</option>
+              <option value="false">Offer Disabled</option>
+            </select>
+            <input value={bulk.offerPrice} onChange={(event) => setBulk({ ...bulk, offerPrice: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm" placeholder="Offer price" />
+            <select value={bulk.isNewArrival} onChange={(event) => setBulk({ ...bulk, isNewArrival: event.target.value })} className="rounded border border-slate-300 px-3 py-2 text-sm">
+              <option value="true">New Arrival</option>
+              <option value="false">Not New Arrival</option>
+            </select>
+            <button onClick={runBulkPromotion} className="rounded border border-blue-300 px-3 py-2 text-sm font-black text-blue-700 hover:bg-blue-50">Update Promotion</button>
+          </div>
+        </section>
+
         <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[980px] text-left text-sm">
+            <table className="w-full min-w-[1180px] text-left text-sm">
               <thead className="bg-slate-100 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
                   <th className="px-4 py-3">
@@ -258,6 +313,8 @@ export default function AdminProductsPage() {
                   <th className="px-4 py-3">SKU</th>
                   <th className="px-4 py-3">Category</th>
                   <th className="px-4 py-3">Price</th>
+                  <th className="px-4 py-3">Offer</th>
+                  <th className="px-4 py-3">New Arrival</th>
                   <th className="px-4 py-3">Stock</th>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3 text-right">Actions</th>
@@ -265,9 +322,9 @@ export default function AdminProductsPage() {
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {loading ? (
-                  <tr><td className="px-4 py-8 text-center text-slate-500" colSpan={8}>Loading products...</td></tr>
+                  <tr><td className="px-4 py-8 text-center text-slate-500" colSpan={10}>Loading products...</td></tr>
                 ) : products.length === 0 ? (
-                  <tr><td className="px-4 py-8 text-center text-slate-500" colSpan={8}>No products found.</td></tr>
+                  <tr><td className="px-4 py-8 text-center text-slate-500" colSpan={10}>No products found.</td></tr>
                 ) : products.map((product) => (
                   <tr key={product.id} className="hover:bg-slate-50">
                     <td className="px-4 py-3">
@@ -279,7 +336,22 @@ export default function AdminProductsPage() {
                     </td>
                     <td className="px-4 py-3 font-mono text-xs">{product.sku}</td>
                     <td className="px-4 py-3">{product.category?.name ?? "-"}</td>
-                    <td className="px-4 py-3">Tk {product.price.toLocaleString()}</td>
+                    <td className="px-4 py-3">
+                      <div className="font-black">Tk {(product.isOffer ? product.offerPrice ?? product.specialPrice ?? product.price : product.price).toLocaleString()}</div>
+                      {product.regularPrice && product.regularPrice > (product.offerPrice ?? product.specialPrice ?? product.price) && (
+                        <div className="text-xs text-slate-400 line-through">Tk {product.regularPrice.toLocaleString()}</div>
+                      )}
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className={`rounded px-2 py-1 text-xs font-bold ${product.isOffer ? "bg-rose-100 text-rose-700" : "bg-slate-100 text-slate-500"}`}>
+                        {product.isOffer ? `Tk ${(product.offerPrice ?? product.specialPrice ?? product.price).toLocaleString()}` : "Disabled"}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className={`rounded px-2 py-1 text-xs font-bold ${product.isNewArrival ? "bg-blue-100 text-blue-700" : "bg-slate-100 text-slate-500"}`}>
+                        {product.isNewArrival ? "Yes" : "No"}
+                      </span>
+                    </td>
                     <td className="px-4 py-3">
                       <span className="rounded bg-slate-100 px-2 py-1 text-xs font-bold">{product.stockStatus}</span>
                       <span className="ml-2 text-slate-500">Qty {product.totalQuantity}</span>

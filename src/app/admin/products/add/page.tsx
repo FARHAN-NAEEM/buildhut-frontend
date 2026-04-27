@@ -150,6 +150,7 @@ export default function AddProductPage() {
     productBadge: "New Arrival",
     specialPrice: "",
     regularPrice: "",
+    offerPrice: "",
     discountText: "",
     emiPrice: "",
     stockStatus: "IN_STOCK",
@@ -161,6 +162,8 @@ export default function AddProductPage() {
     seoDescription: "",
     status: "DRAFT",
     isFeatured: false,
+    isOffer: false,
+    isNewArrival: true,
     isCompareEnabled: true,
     isWishlistEnabled: true,
   });
@@ -280,6 +283,7 @@ export default function AddProductPage() {
     if (!finalCategoryId) return alert("Please select a category.");
     if (!imagePayload.length) return alert("Please add at least one product image.");
     if (!formData.specialPrice && !formData.regularPrice) return alert("Please add a price.");
+    if (formData.isOffer && !formData.offerPrice) return alert("Please add an offer price or disable the offer.");
 
     setLoading(true);
     try {
@@ -291,6 +295,7 @@ export default function AddProductPage() {
         productBadge: formData.productBadge,
         specialPrice: formData.specialPrice ? Number(formData.specialPrice) : undefined,
         regularPrice: formData.regularPrice ? Number(formData.regularPrice) : undefined,
+        offerPrice: formData.offerPrice ? Number(formData.offerPrice) : undefined,
         discountText: formData.discountText,
         emiPrice: formData.emiPrice,
         stockStatus: formData.stockStatus,
@@ -302,6 +307,8 @@ export default function AddProductPage() {
         seoDescription: formData.seoDescription,
         status: formData.status,
         isFeatured: formData.isFeatured,
+        isOffer: formData.isOffer,
+        isNewArrival: formData.isNewArrival,
         isCompareEnabled: formData.isCompareEnabled,
         isWishlistEnabled: formData.isWishlistEnabled,
         images: imagePayload.map((imageUrl, index) => ({ imageUrl, sortOrder: index, isPrimary: index === 0 })),
@@ -475,6 +482,9 @@ export default function AddProductPage() {
               <Field label="Regular Price">
                 <input name="regularPrice" type="number" min="0" value={formData.regularPrice} onChange={handleBasicChange} className="input" placeholder="61300" />
               </Field>
+              <Field label="Offer Price">
+                <input name="offerPrice" type="number" min="0" value={formData.offerPrice} onChange={handleBasicChange} className="input" placeholder="54500" />
+              </Field>
               <Field label="Discount Text">
                 <input name="discountText" value={formData.discountText} onChange={handleBasicChange} className="input" placeholder="Save Extra Tk 1,000 on online order" />
               </Field>
@@ -579,6 +589,8 @@ export default function AddProductPage() {
                 </select>
               </Field>
               <Toggle label="Featured Product" checked={formData.isFeatured} name="isFeatured" onChange={handleBasicChange} />
+              <Toggle label="Offer Enabled" checked={formData.isOffer} name="isOffer" onChange={handleBasicChange} />
+              <Toggle label="New Arrival" checked={formData.isNewArrival} name="isNewArrival" onChange={handleBasicChange} />
               <Toggle label="Compare Enabled" checked={formData.isCompareEnabled} name="isCompareEnabled" onChange={handleBasicChange} />
               <Toggle label="Wishlist Enabled" checked={formData.isWishlistEnabled} name="isWishlistEnabled" onChange={handleBasicChange} />
               <button disabled={loading} type="submit" className="w-full rounded bg-blue-600 px-4 py-3 text-sm font-black uppercase tracking-wide text-white hover:bg-blue-700 disabled:bg-blue-300">

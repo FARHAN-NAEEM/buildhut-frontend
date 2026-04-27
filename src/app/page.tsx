@@ -11,9 +11,13 @@ type Product = {
   name: string;
   sku?: string;
   shortDescription: string | null;
+  productBadge?: string | null;
   price: number;
   specialPrice?: number | null;
   regularPrice?: number | null;
+  offerPrice?: number | null;
+  isOffer?: boolean;
+  isNewArrival?: boolean;
   imageUrl: string | null;
   stockStatus?: string;
   category?: { name: string; slug: string };
@@ -168,38 +172,38 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100">
+    <div className="min-h-screen bg-[#f6f8fb] text-slate-950">
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <div className="group relative h-72 overflow-hidden rounded-lg border border-blue-900/70 bg-slate-950 shadow-xl shadow-blue-950/30 lg:col-span-2 lg:h-80">
-            <img src={apiAsset("/uploads/demo/hero-gaming-pc.svg")} alt="BuildHut gaming PC banner" className="h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-slate-950/70 to-transparent" />
+          <div className="group relative h-72 overflow-hidden rounded-lg border border-blue-100 bg-white shadow-xl shadow-blue-100/60 lg:col-span-2 lg:h-80">
+            <img src={apiAsset("/uploads/demo/hero-gaming-pc.svg")} alt="BuildHut gaming PC banner" className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/88 to-white/20" />
             <div className="absolute left-6 top-8 max-w-xl md:left-10 md:top-12">
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-yellow-300">BuildHut System Builder</p>
-              <h1 className="mt-3 text-3xl font-black leading-tight text-white md:text-5xl">Build Your Dream PC</h1>
-              <p className="mt-3 max-w-lg text-sm font-semibold leading-6 text-blue-100 md:text-base">Premium demo hardware with builder-ready compatibility and Tk 10 testing deals.</p>
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-blue-600">BuildHut System Builder</p>
+              <h1 className="mt-3 text-3xl font-black leading-tight text-slate-950 md:text-5xl">Build Your Dream PC</h1>
+              <p className="mt-3 max-w-lg text-sm font-semibold leading-6 text-slate-600 md:text-base">Premium demo hardware with builder-ready compatibility and Tk 10 testing deals.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/pc-builder" className="rounded-md bg-blue-600 px-4 py-3 text-sm font-black text-white shadow-lg shadow-blue-950/40 hover:bg-blue-700">Build Your PC</Link>
-                <button type="button" onClick={showAllProducts} className="rounded-md border-2 border-yellow-400 px-4 py-3 text-sm font-black text-yellow-300 hover:bg-yellow-400 hover:text-slate-950">Shop Now</button>
+                <Link href="/pc-builder" className="rounded-md bg-blue-600 px-4 py-3 text-sm font-black text-white shadow-lg shadow-blue-200 hover:bg-blue-700">Build Your PC</Link>
+                <button type="button" onClick={showAllProducts} className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-black text-amber-700 hover:bg-amber-400 hover:text-slate-950">Shop Now</button>
               </div>
             </div>
           </div>
           <div className="grid h-72 grid-cols-1 gap-4 sm:grid-cols-2 lg:h-80 lg:grid-cols-1">
-            <button onClick={() => setCategory("desktop-and-server-desktop-component-graphics-card")} className="group relative overflow-hidden rounded-lg border border-blue-900/70 bg-slate-950 text-left shadow-lg shadow-blue-950/20">
-              <img src={apiAsset("/uploads/demo/promo-gpu.svg")} alt="Graphics card promotion" className="h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-slate-950/55 to-transparent" />
+            <button onClick={() => setCategory("desktop-and-server-desktop-component-graphics-card")} className="group relative overflow-hidden rounded-lg border border-blue-100 bg-white text-left shadow-lg shadow-blue-100/60">
+              <img src={apiAsset("/uploads/demo/promo-gpu.svg")} alt="Graphics card promotion" className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/10" />
               <div className="absolute left-5 top-5">
-                <h2 className="text-2xl font-black text-white">RTX Power Deals</h2>
-                <p className="mt-2 text-xs font-bold text-blue-100">Builder tagged graphics cards</p>
-                <span className="mt-5 inline-block rounded bg-yellow-400 px-4 py-2 text-xs font-black text-slate-950">View Deals</span>
+                <h2 className="text-2xl font-black text-slate-950">RTX Power Deals</h2>
+                <p className="mt-2 text-xs font-bold text-slate-600">Builder tagged graphics cards</p>
+                <span className="mt-5 inline-block rounded bg-blue-600 px-4 py-2 text-xs font-black text-white">View Deals</span>
               </div>
             </button>
-            <Link href="/cc-camera-builder" className="group relative overflow-hidden rounded-lg border border-emerald-900/70 bg-slate-950 shadow-lg shadow-emerald-950/20">
-              <img src={apiAsset("/uploads/demo/promo-cctv.svg")} alt="CC Camera builder promotion" className="h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-slate-950/50 to-transparent" />
+            <Link href="/cc-camera-builder" className="group relative overflow-hidden rounded-lg border border-emerald-100 bg-white shadow-lg shadow-emerald-100/60">
+              <img src={apiAsset("/uploads/demo/promo-cctv.svg")} alt="CC Camera builder promotion" className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/10" />
               <div className="absolute left-5 top-5">
-                <h2 className="text-2xl font-black text-white">Secure Your Space</h2>
-                <p className="mt-2 text-xs font-bold text-emerald-100">CCTV builder with DVR/NVR support</p>
+                <h2 className="text-2xl font-black text-slate-950">Secure Your Space</h2>
+                <p className="mt-2 text-xs font-bold text-slate-600">CCTV builder with DVR/NVR support</p>
                 <span className="mt-5 inline-block rounded bg-blue-600 px-4 py-2 text-xs font-black text-white">CC Builder</span>
               </div>
             </Link>
@@ -208,24 +212,24 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 rounded-lg border border-slate-700 bg-slate-900 p-3 shadow-lg shadow-black/20 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="grid grid-cols-2 gap-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg shadow-slate-200/70 sm:grid-cols-4 lg:grid-cols-8">
           {categoryCards.map((category) => (
             <button
               key={category.slug}
               onClick={() => setCategory(category.slug)}
-              className={`group rounded-md border p-3 text-center transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-slate-800 ${categoryFilter === category.slug ? "border-blue-400 bg-blue-950/80 ring-1 ring-blue-400/50" : "border-slate-700 bg-slate-950/70"}`}
+              className={`group rounded-md border p-3 text-center transition hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 ${categoryFilter === category.slug ? "border-blue-500 bg-blue-50 ring-1 ring-blue-200" : "border-slate-200 bg-white"}`}
             >
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-slate-950 text-white shadow-inner ring-1 ring-blue-300/30 transition group-hover:scale-105">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-100 text-white shadow-inner ring-1 ring-blue-200 transition group-hover:scale-105">
                 <CategoryIcon name={category.icon} />
               </span>
-              <span className="mt-2 block text-xs font-black text-white">{category.name}</span>
+              <span className="mt-2 block text-xs font-black text-slate-800">{category.name}</span>
             </button>
           ))}
         </div>
       </section>
 
       <section className="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-3 rounded-lg border border-slate-700 bg-slate-900 p-3 shadow-lg shadow-black/20 md:flex-row md:items-center">
+        <div className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-3 shadow-lg shadow-slate-200/70 md:flex-row md:items-center">
           <input
             type="text"
             placeholder="Filter catalog products by name, category, brand, builder tag..."
@@ -234,10 +238,10 @@ export default function HomePage() {
               setSearchQuery(event.target.value);
               setCurrentPage(1);
             }}
-            className="min-h-12 w-full rounded-md border border-slate-600 bg-slate-950 px-4 text-sm text-white outline-none placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
+            className="min-h-12 w-full rounded-md border border-slate-200 bg-slate-50 px-4 text-sm text-slate-950 outline-none placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
           />
           {(categoryFilter || searchQuery) && (
-            <button onClick={showAllProducts} className="rounded-md border border-slate-700 px-4 py-3 text-sm font-black text-slate-200 hover:bg-slate-800">
+            <button onClick={showAllProducts} className="rounded-md border border-slate-200 px-4 py-3 text-sm font-black text-slate-700 hover:bg-slate-100">
               Clear
             </button>
           )}
@@ -245,15 +249,15 @@ export default function HomePage() {
       </section>
 
       <section id="featured-products" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-slate-800 pb-3">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
             <h2 className="text-2xl font-black uppercase">Featured Products</h2>
-            <p className="mt-1 text-sm text-slate-400">Premium demo products, all ready for cart and builder testing.</p>
+            <p className="mt-1 text-sm text-slate-500">Premium demo products, all ready for cart and builder testing.</p>
           </div>
-          <div className="text-right text-sm font-bold text-blue-300">
+          <div className="text-right text-sm font-bold text-blue-700">
             <div>{filteredProducts.length} products</div>
             {!loading && filteredProducts.length > 0 && (
-              <div className="mt-1 text-xs font-semibold text-slate-400">
+              <div className="mt-1 text-xs font-semibold text-slate-500">
                 Showing {visibleProductStart}-{visibleProductEnd} of {filteredProducts.length}
               </div>
             )}
@@ -261,7 +265,7 @@ export default function HomePage() {
         </div>
 
         {fetchError && (
-          <div className="mb-5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm font-bold text-amber-200">
+          <div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-700">
             {fetchError}
           </div>
         )}
@@ -269,12 +273,12 @@ export default function HomePage() {
         {loading ? (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: 10 }).map((_, index) => (
-              <div key={index} className="h-80 animate-pulse rounded-lg border border-slate-800 bg-slate-900" />
+              <div key={index} className="h-80 animate-pulse rounded-lg border border-slate-200 bg-white" />
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-lg border border-slate-700 bg-slate-900 py-16 text-center">
-            <p className="text-base font-black text-white">No products match this filter.</p>
+          <div className="rounded-lg border border-slate-200 bg-white py-16 text-center">
+            <p className="text-base font-black text-slate-950">No products match this filter.</p>
             <button onClick={showAllProducts} className="mt-4 rounded bg-blue-600 px-4 py-2 text-sm font-black text-white hover:bg-blue-700">
               Show All Products
             </button>
@@ -284,9 +288,11 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
               {paginatedProducts.map((product) => {
               const builderTag = product.componentMaps?.[0];
-              const price = product.specialPrice ?? product.price;
+              const price = product.isOffer ? product.offerPrice ?? product.specialPrice ?? product.price : product.specialPrice ?? product.price;
+              const originalPrice = product.isOffer ? product.regularPrice ?? product.price : product.regularPrice ?? price;
+              const discountPercent = originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
               return (
-                <article key={product.id} className="group flex flex-col rounded-lg border border-slate-800 bg-slate-900 p-4 shadow-sm transition hover:-translate-y-1 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-950/40">
+                <article key={product.id} className="group flex flex-col rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-100/80">
                   <Link href={`/products/${product.id}`} className="mb-4 flex aspect-square items-center justify-center overflow-hidden rounded-md bg-white p-3">
                     <img
                       src={getImageUrl(product.imageUrl)}
@@ -296,16 +302,19 @@ export default function HomePage() {
                     />
                   </Link>
                   <div className="mb-2 flex flex-wrap gap-1">
-                    <span className="rounded bg-blue-950 px-2 py-1 text-[10px] font-black uppercase text-blue-200">{product.category?.name ?? "BuildHut"}</span>
-                    {builderTag && <span className="rounded bg-yellow-500/15 px-2 py-1 text-[10px] font-black uppercase text-yellow-300">{builderTag.componentType}</span>}
+                    {product.isOffer && <span className="rounded bg-rose-50 px-2 py-1 text-[10px] font-black uppercase text-rose-700">🔥 Offer</span>}
+                    {product.isNewArrival && <span className="rounded bg-blue-50 px-2 py-1 text-[10px] font-black uppercase text-blue-700">🆕 New Arrival</span>}
+                    {discountPercent > 0 && <span className="rounded bg-emerald-50 px-2 py-1 text-[10px] font-black uppercase text-emerald-700">{discountPercent}% Off</span>}
+                    <span className="rounded bg-blue-50 px-2 py-1 text-[10px] font-black uppercase text-blue-700">{product.category?.name ?? "BuildHut"}</span>
+                    {builderTag && <span className="rounded bg-amber-50 px-2 py-1 text-[10px] font-black uppercase text-amber-700">{builderTag.componentType}</span>}
                   </div>
-                  <Link href={`/products/${product.id}`} className="line-clamp-2 min-h-10 text-sm font-black leading-snug text-slate-100 hover:text-blue-300">
+                  <Link href={`/products/${product.id}`} className="line-clamp-2 min-h-10 text-sm font-black leading-snug text-slate-900 hover:text-blue-700">
                     {product.name}
                   </Link>
-                  <p className="mt-2 line-clamp-2 min-h-9 text-xs leading-5 text-slate-400">{product.shortDescription}</p>
+                  <p className="mt-2 line-clamp-2 min-h-9 text-xs leading-5 text-slate-500">{product.shortDescription}</p>
                   <div className="mt-3 flex items-center gap-2">
-                    <span className="text-lg font-black text-blue-300">Tk {price.toLocaleString()}</span>
-                    <span className="text-xs font-bold text-slate-500 line-through">Tk {(product.regularPrice ?? price).toLocaleString()}</span>
+                    <span className="text-lg font-black text-blue-700">Tk {price.toLocaleString()}</span>
+                    {originalPrice > price && <span className="text-xs font-bold text-slate-500 line-through">Tk {originalPrice.toLocaleString()}</span>}
                   </div>
                   <div className="mt-1 text-xs font-bold text-green-400">In Stock</div>
                   <div className="mt-auto grid gap-2 pt-4">
@@ -313,8 +322,8 @@ export default function HomePage() {
                       Add to Cart
                     </button>
                     <div className="grid grid-cols-2 gap-2">
-                      <button className="rounded-md border border-slate-700 px-2 py-2 text-xs font-black text-slate-200 hover:bg-slate-800">Compare</button>
-                      <button className="rounded-md border border-slate-700 px-2 py-2 text-xs font-black text-slate-200 hover:bg-slate-800">Wishlist</button>
+                      <button className="rounded-md border border-slate-200 px-2 py-2 text-xs font-black text-slate-700 hover:bg-slate-100">Compare</button>
+                      <button className="rounded-md border border-slate-200 px-2 py-2 text-xs font-black text-slate-700 hover:bg-slate-100">Wishlist</button>
                     </div>
                   </div>
                 </article>
@@ -323,16 +332,16 @@ export default function HomePage() {
             </div>
 
             {pageCount > 1 && (
-              <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-lg border border-slate-800 bg-slate-900 p-4 sm:flex-row">
-                <p className="text-sm font-semibold text-slate-400">
-                  Page <span className="text-white">{safeCurrentPage}</span> of <span className="text-white">{pageCount}</span>
+              <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:flex-row">
+                <p className="text-sm font-semibold text-slate-500">
+                  Page <span className="text-slate-950">{safeCurrentPage}</span> of <span className="text-slate-950">{pageCount}</span>
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   <button
                     type="button"
                     onClick={() => goToProductPage(safeCurrentPage - 1)}
                     disabled={safeCurrentPage === 1}
-                    className="rounded-md border border-slate-700 px-4 py-2 text-sm font-black text-slate-100 transition hover:border-blue-400 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-md border border-slate-200 px-4 py-2 text-sm font-black text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Previous
                   </button>
@@ -348,7 +357,7 @@ export default function HomePage() {
                           className={`h-10 min-w-10 rounded-md border px-3 text-sm font-black transition ${
                             page === safeCurrentPage
                               ? "border-blue-400 bg-blue-600 text-white"
-                              : "border-slate-700 text-slate-200 hover:border-blue-400 hover:bg-slate-800"
+                              : "border-slate-200 text-slate-700 hover:border-blue-300 hover:bg-blue-50"
                           }`}
                         >
                           {page}
@@ -360,7 +369,7 @@ export default function HomePage() {
                     type="button"
                     onClick={() => goToProductPage(safeCurrentPage + 1)}
                     disabled={safeCurrentPage === pageCount}
-                    className="rounded-md border border-slate-700 px-4 py-2 text-sm font-black text-slate-100 transition hover:border-blue-400 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded-md border border-slate-200 px-4 py-2 text-sm font-black text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Next
                   </button>

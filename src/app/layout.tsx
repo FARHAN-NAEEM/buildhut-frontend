@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       {/* bg-white dark:bg-gray-950 ক্লাসগুলো থিম অনুযায়ী ব্যাকগ্রাউন্ড চেঞ্জ করবে */}
-      <body className="min-h-full flex flex-col bg-white dark:bg-gray-950 transition-colors duration-300" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-[#f6f8fb] text-slate-950 transition-colors duration-300" suppressHydrationWarning>
         <ReduxProvider>
           <ThemeProvider> {/* 🌓 থিম ম্যানেজমেন্টের জন্য */}
             <Navbar />

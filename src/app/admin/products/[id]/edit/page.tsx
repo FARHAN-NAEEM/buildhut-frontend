@@ -66,12 +66,15 @@ export default function EditProductPage() {
     productBadge: "",
     specialPrice: "",
     regularPrice: "",
+    offerPrice: "",
     discountText: "",
     emiPrice: "",
     stockStatus: "IN_STOCK",
     totalQuantity: "0",
     status: "DRAFT",
     isFeatured: false,
+    isOffer: false,
+    isNewArrival: false,
     isCompareEnabled: true,
     isWishlistEnabled: true,
     shortDescription: "",
@@ -103,12 +106,15 @@ export default function EditProductPage() {
           productBadge: product.productBadge ?? "",
           specialPrice: product.specialPrice ? String(product.specialPrice) : "",
           regularPrice: product.regularPrice ? String(product.regularPrice) : "",
+          offerPrice: product.offerPrice ? String(product.offerPrice) : "",
           discountText: product.discountText ?? "",
           emiPrice: product.emiPrice ?? "",
           stockStatus: product.stockStatus ?? "IN_STOCK",
           totalQuantity: String(product.totalQuantity ?? 0),
           status: product.status ?? "DRAFT",
           isFeatured: Boolean(product.isFeatured),
+          isOffer: Boolean(product.isOffer),
+          isNewArrival: Boolean(product.isNewArrival),
           isCompareEnabled: product.isCompareEnabled ?? true,
           isWishlistEnabled: product.isWishlistEnabled ?? true,
           shortDescription: product.shortDescription ?? "",
@@ -145,12 +151,14 @@ export default function EditProductPage() {
     event.preventDefault();
     const imagePayload = images.map((image) => image.imageUrl.trim()).filter(Boolean);
     if (!imagePayload.length) return alert("Please keep at least one image.");
+    if (form.isOffer && !form.offerPrice) return alert("Please add an offer price or disable the offer.");
     setSaving(true);
     try {
       await api.patch(`/products/${id}`, {
         ...form,
         specialPrice: form.specialPrice ? Number(form.specialPrice) : undefined,
         regularPrice: form.regularPrice ? Number(form.regularPrice) : undefined,
+        offerPrice: form.offerPrice ? Number(form.offerPrice) : undefined,
         totalQuantity: Number(form.totalQuantity || 0),
         images: imagePayload.map((imageUrl, index) => ({ imageUrl, sortOrder: index, isPrimary: index === 0 })),
         overviews: overviews.filter((item) => item.title && item.value).map((item, index) => ({ ...item, sortOrder: index })),
@@ -207,6 +215,7 @@ export default function EditProductPage() {
             <div className="grid gap-4 md:grid-cols-2">
               <Input label="Special Price" value={form.specialPrice} onChange={(value) => setForm({ ...form, specialPrice: value })} type="number" />
               <Input label="Regular Price" value={form.regularPrice} onChange={(value) => setForm({ ...form, regularPrice: value })} type="number" />
+              <Input label="Offer Price" value={form.offerPrice} onChange={(value) => setForm({ ...form, offerPrice: value })} type="number" />
               <Input label="Discount Text" value={form.discountText} onChange={(value) => setForm({ ...form, discountText: value })} />
               <Input label="EMI Price" value={form.emiPrice} onChange={(value) => setForm({ ...form, emiPrice: value })} />
               <label className="block">
@@ -312,6 +321,8 @@ export default function EditProductPage() {
               </select>
             </label>
             <Toggle label="Featured Product" checked={form.isFeatured} onChange={(checked) => setForm({ ...form, isFeatured: checked })} />
+            <Toggle label="Offer Enabled" checked={form.isOffer} onChange={(checked) => setForm({ ...form, isOffer: checked })} />
+            <Toggle label="New Arrival" checked={form.isNewArrival} onChange={(checked) => setForm({ ...form, isNewArrival: checked })} />
             <Toggle label="Compare Enabled" checked={form.isCompareEnabled} onChange={(checked) => setForm({ ...form, isCompareEnabled: checked })} />
             <Toggle label="Wishlist Enabled" checked={form.isWishlistEnabled} onChange={(checked) => setForm({ ...form, isWishlistEnabled: checked })} />
             <button disabled={saving} type="submit" className="mt-4 w-full rounded bg-blue-600 px-4 py-3 text-sm font-black uppercase tracking-wide text-white hover:bg-blue-700 disabled:bg-blue-300">
